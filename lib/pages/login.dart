@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:luvit/pages/register.dart';
+import 'package:luvit/pages/home.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -22,15 +24,18 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   void _handleLogin() async {
-    if (!_formKey.currentState!.validate()) return;
+  if (!_formKey.currentState!.validate()) return;
+  setState(() => _isLoading = true);
+  await Future.delayed(const Duration(seconds: 2));
+  setState(() => _isLoading = false);
 
-    setState(() => _isLoading = true);
-
-    // TODO: connect ke API
-    await Future.delayed(const Duration(seconds: 2)); // simulasi
-
-    setState(() => _isLoading = false);
+  if (mounted) {
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(builder: (_) => HomePage()),
+    );
   }
+}
 
   @override
   Widget build(BuildContext context) {
@@ -204,7 +209,10 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
                 GestureDetector(
                   onTap: () {
-                    // TODO: navigate ke register
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => RegisterPage()),
+                    );  
                   },
                   child: const Text(
                     'Daftar sekarang',
